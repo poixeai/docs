@@ -64,6 +64,8 @@ Poixe AI 系统是一层 API 转发与调度层，因此错误大致分为三类
 
 典型例子：当请求经过 CDN 且触发 120 秒强制超时时，客户端可能收到一个 HTML 页面，而不是 JSON。
 
+也可以改用副接口或备用接口（裸机直连）来规避该超时，详见 [接口地址](/cn/api-reference/introduction/base-url)。
+
 <CardGroup cols={1}>
   <Card title="查看：非格式化错误" icon="list" href="/cn/api-reference/introduction/errors/unformatted">
     如何识别链路错误，以及如何处理超时/网关页面等非 JSON 响应。

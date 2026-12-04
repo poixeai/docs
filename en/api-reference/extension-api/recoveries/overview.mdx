@@ -122,13 +122,13 @@ Poixe follows strict data and security standards. Recoveries data is used only t
 
 We do not use, process, or analyze this data in any way, and it is not used for any purpose. The data is stored temporarily according to the retention policy and is automatically cleaned up when it expires.
 
-## Recommendation for long-running requests: use a direct endpoint to avoid CDN-enforced timeouts
+## Recommendation for long-running requests: use a bare-metal direct endpoint to avoid CDN-enforced timeouts
 
 The main endpoint is forwarded through a CDN, which has a fixed connection timeout policy. For requests that may take a long time (for example, long outputs, complex tool chains, or extended reasoning), the CDN may close the connection before the response is returned.
 
-To avoid such interruptions, you can replace the main endpoint with a **direct endpoint (no CDN)**. Poixe provides two direct endpoints (dc8 / dc15) that you can use directly as alternative addresses for the main endpoint, so they are not affected by CDN-enforced timeouts.
+To avoid such interruptions, you can replace the main endpoint with a **bare-metal direct endpoint (no CDN)**. Poixe provides secondary endpoints (dc8 / dc15) and backup endpoints (de-fsn-std / nl-ams-cn) that you can use directly as alternative addresses for the main endpoint, so they are not affected by CDN-enforced timeouts.
 
-If you have higher availability requirements, we recommend configuring **both dc8 and dc15** in your client and switching automatically when a request fails, to improve stability.
+If you have higher availability requirements, we recommend configuring multiple nodes in your client and switching automatically when a request fails, to improve stability.
   
 <Callout type="info" icon="info-circle">
   For background and guidance on choosing, see: <a href="/en/api-reference/introduction/base-url">Base URL</a>

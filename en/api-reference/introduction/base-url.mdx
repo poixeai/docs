@@ -4,7 +4,7 @@ sidebarTitle: "Base URL"
 # description: "Learn about the unified API domains and request path rules of Poixe AI."
 ---
 
-Poixe AI provides two types of Base URL: a **primary endpoint** and **secondary endpoints**. Their capacity is roughly the same; the main differences are **high availability / whether traffic goes through a CDN / timeout limits**.
+Poixe AI provides three types of Base URL: a **primary endpoint**, **secondary endpoints**, and **backup endpoints**. They use the same authentication and token types; the main differences are **high availability / whether traffic goes through a CDN / timeout limits / route quality**.
 
 > **What is High Availability?**  
 > High availability means that when a route, server, or node fails, the service can keep serving requests through automatic failover and redundancy, minimizing downtime.
@@ -17,7 +17,7 @@ Suitable for most scenarios: more stable and better suited to production environ
 
 ```text
 https://api.poixe.com/
-````
+```
 
 **Features**
 
@@ -27,12 +27,11 @@ https://api.poixe.com/
 **Limitations**
 
 * A **120-second forced timeout** applies (imposed by Cloudflare CDN)
+* If your request may exceed 120 seconds (for example, very long outputs, slow tool chains, or long-running streaming), we recommend switching to a secondary or backup endpoint.
 
-* If your request may exceed 120 seconds (for example, very long outputs, slow tool chains, or long-running streaming), we recommend switching to a secondary endpoint.
+## Secondary endpoints (bare-metal direct, friendlier to long connections)
 
-## Secondary endpoints (no CDN, friendlier to long connections)
-
-When you need longer request durations (for example, long-running streaming or complex tasks), you can use the secondary endpoints.
+Use the secondary endpoints when you need longer request durations (for example, long-running streaming or complex tasks).
 
 **Base URL (ready to copy):**
 
@@ -46,22 +45,61 @@ https://api-eu-central-1-dc15.poixe.com
 
 **Features**
 
-* **No 120-second forced timeout** (traffic does not go through a CDN)
-* A theoretical request timeout limit of about **600 seconds** (subject to your client and network environment)
+* **Bare-metal direct** (no CDN)
+* **No 120-second forced timeout**; a theoretical request timeout limit of about **600 seconds** (subject to your client and network environment)
 
 **Limitations**
 
 * **Not highly available**: each is a single-point endpoint. If one is occasionally unreachable, you need to switch to the other secondary endpoint on the client side.
 
+## Backup endpoints (cross-region network optimization, new domains)
+
+When the primary domain is blocked by **mainland carriers**, use the backup endpoints as an alternative entry point. They provide two nodes: DE for higher throughput and NL for optimized routing; both are **functionally identical** to the primary and secondary endpoints, differing only by domain.
+
+**Base URL (ready to copy):**
+
+```text
+https://de-fsn-std.api-px.com
+```
+
+```text
+https://nl-ams-cn.api-px.com
+```
+
+**Node characteristics**
+
+| Node | Base URL | Characteristics |
+|---|---|---|
+| DE | `https://de-fsn-std.api-px.com` | **High throughput**, suitable for high concurrency and batch requests |
+| NL | `https://nl-ams-cn.api-px.com` | **Optimized routing**, stable network quality, lower throughput |
+
+**Features**
+
+* Does not go through a CDN and has no 120-second forced timeout
+* Uses the same tokens and protocols as the primary and secondary endpoints; you can replace the Base URL directly
+
+**Limitations**
+
+* Both nodes are single-point deployments. We recommend switching on the client by workload or region.
+
 ## Recommendations
 
-* **Use the primary endpoint by default**: more stable and better suited to production environments.
+| Scenario | Recommended endpoint |
+|---|---|
+| Default use, production environments | **Primary endpoint** |
+| Long connections, extended reasoning, over 120 seconds | **Secondary endpoints** |
+| Regions where the primary domain is restricted by carriers | **Backup endpoints** |
+| High concurrency, batch requests | **Backup endpoint DE** |
+| Better route quality and stability | **Backup endpoint NL** |
+
+* Use the **primary endpoint** by default.
 * If you clearly run into the **120-second timeout** or need longer durations: switch to the **secondary endpoints** and implement **failover** on the client (switching between dc8 / dc15).
+* If the primary domain is unstable from your network: prefer the **backup endpoints**.
 
 ## Notes
 
 * You only need to configure the Base URL in the request address of the protocol you use. Different protocols only affect the **authentication fields and request structure**, not the domain choice described here.
-* We recommend keeping the trailing `/` consistent in your configuration (especially for the primary endpoint).
+* For real-time node availability, see [Service Status](https://status.poixe.com/).
 
 ## System APIs (sys.poixe.com)
 

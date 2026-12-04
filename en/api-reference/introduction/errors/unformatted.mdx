@@ -15,6 +15,8 @@ Unformatted errors usually occur on the "client ↔ system" communication path. 
 
 When a request goes through a CDN and hits a forced timeout (for example, 120 seconds), the client may receive an HTML page instead of standard JSON.
 
+To avoid this timeout, you can switch to the secondary or backup endpoints (bare-metal direct); see [Base URL](/en/api-reference/introduction/base-url).
+
 ## Recommendations
 
 - Clients should handle both:

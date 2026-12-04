@@ -64,6 +64,8 @@ Another class of errors occurs on the "client ↔ system" communication path. Th
 
 A typical example: when a request goes through a CDN and hits the 120-second forced timeout, the client may receive an HTML page instead of JSON.
 
+You can also switch to the secondary or backup endpoints (bare-metal direct) to avoid this timeout; see [Base URL](/en/api-reference/introduction/base-url).
+
 <CardGroup cols={1}>
   <Card title="View: Unformatted Errors" icon="list" href="/en/api-reference/introduction/errors/unformatted">
     How to identify path errors, and how to handle non-JSON responses such as timeouts and gateway pages.
