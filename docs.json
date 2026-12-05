@@ -153,7 +153,8 @@
                         "group": "常见错误",
                         "pages": [
                           "cn/api-reference/introduction/errors/common/token-locked",
-                          "cn/api-reference/introduction/errors/common/model-overloaded"
+                          "cn/api-reference/introduction/errors/common/model-overloaded",
+                          "cn/api-reference/introduction/errors/common/auth-header-conflict"
                         ]
                       }
                     ]
@@ -367,7 +368,8 @@
                         "group": "Common errors",
                         "pages": [
                           "en/api-reference/introduction/errors/common/token-locked",
-                          "en/api-reference/introduction/errors/common/model-overloaded"
+                          "en/api-reference/introduction/errors/common/model-overloaded",
+                          "en/api-reference/introduction/errors/common/auth-header-conflict"
                         ]
                       }
                     ]
