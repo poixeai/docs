@@ -72,6 +72,9 @@ Retrieve a paginated list of tokens for the current account.
     <ResponseField name="created_at" type="integer">
       Creation timestamp (Unix seconds)
     </ResponseField>
+    <ResponseField name="accessed_time" type="integer">
+      Last-used timestamp (Unix seconds); `0` means the token has never been used
+    </ResponseField>
     <ResponseField name="unlimited_quota" type="boolean">
       Whether this token has unlimited quota. When `true`, `remain_cash` is not consumed and should not be displayed as a limit
     </ResponseField>

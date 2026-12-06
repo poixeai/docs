@@ -72,6 +72,9 @@ import TokenGetResp from "/snippets/system/token-get.resp.mdx";
     <ResponseField name="created_at" type="integer">
       创建时间戳（Unix 秒）
     </ResponseField>
+    <ResponseField name="accessed_time" type="integer">
+      最近一次使用时间戳（Unix 秒），`0` 表示从未使用
+    </ResponseField>
     <ResponseField name="unlimited_quota" type="boolean">
       是否为无限额度令牌。为 `true` 时，`remain_cash` 不受消耗限制，不应作为上限展示
     </ResponseField>
