@@ -21,7 +21,7 @@ import BalanceResp from "/snippets/balance/get.resp.mdx";
   `https://sys.poixe.com/api/account/balance`
 </div>
 
-Returns the total balance and the user level of the current account.
+Returns the total balance and the discount tier of the current account.
 
 This endpoint is commonly used to:
 
@@ -50,7 +50,7 @@ This endpoint is commonly used to:
 </ResponseField>
 
 <ResponseField name="level" type="integer">
-  The user level.
+  The discount tier (internal identifier).
 </ResponseField>
 
 <ResponseField name="timestamp" type="integer">

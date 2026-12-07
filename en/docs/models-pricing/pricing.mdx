@@ -3,36 +3,29 @@ title: "Model Pricing"
 sidebarTitle: "Pricing"
 ---
 
-Poixe AI's model prices and discount information are all shown on the pricing page:
+Poixe AI's billing is clear and transparent: **we first calculate the official cost from the model's official price, then apply our platform discount on top of it, and finally deduct the discounted amount from your account balance**.
 
-<CardGroup cols={2}>
-  <Card title="Model Pricing and List" href="https://poixe.com/pricing">
-    View supported models, standard prices, billing units, and the latest changes.
-  </Card>
-  <Card title="User Tiers and Benefits" href="https://poixe.com/tiers/user">
-    View your tier, rate limits, discounts, and free capacity.
-  </Card>
-</CardGroup>
+## How billing works
 
-Poixe AI's model costs are not fixed and are affected by several factors. You can understand them with the following logic:
+Every request is charged in three steps:
 
-## User level (Level) affects discounts and available resources
+1. **Calculate the official cost**: compute the official cost of the request using the provider's official per-token prices (input, output, and so on).
+2. **Apply the platform discount**: apply the platform discount to the official cost to arrive at the amount you actually pay.
+3. **Deduct from your balance**: deduct the discounted amount from your account balance.
 
-New users start at **Level 0**. As your cumulative top-ups and usage grow, your level is raised automatically.
-A higher level usually means:
+This means that **even if you top up at the official USD rate, your actual usage is still cheaper than the official price** — because what is deducted is the discounted amount.
 
-- **Bigger discounts**: the same model costs less
-- **More capacity**: higher rate limits, concurrency, and so on
+> Example: a model has an official price of $1 / 1M tokens and the platform discount is 20% off. When a request consumes 1M tokens, the official cost is $1, but only $0.8 is actually deducted.
 
-> Levels are assigned automatically by the system based on cumulative top-ups, and upgrades take effect immediately.
+## Pricing and discounts
 
-## Cost per request = standard billing × discount
+Supported models, standard prices, billing units, and the latest changes are all shown on the pricing page:
 
-The cost of a single request is usually calculated using the model's official standard billing method (for example, by input/output tokens), and then your **Level discount** is applied to produce the final charge.
+[https://poixe.com/pricing](https://poixe.com/pricing)
 
 ## The same model may have multiple providers, with different standard pricing
 
-The same model name (for example `gpt-5.2`) may be offered by multiple model providers on the platform. The **standard pricing** and **response structure** can differ between providers.
+The same model name (for example `gpt-5.2`) may be offered by multiple model providers on the platform, and the **standard pricing** and **response structure** can differ between providers.
 
 - **No provider specified**: uses the `default` route
 
@@ -49,7 +42,12 @@ Top-ups on the platform are priced and settled in **US dollars (USD)**.
 
 ---
 
-To quickly check how much a given model will actually cost you, the most direct way is to:
+## About the legacy Level system
 
-- Open the pricing page to see standard prices and notes: [https://poixe.com/pricing](https://poixe.com/pricing)
-- Check your current level and discount on the benefits page: [https://poixe.com/tiers/user](https://poixe.com/tiers/user)
+Poixe previously used a user Level system, where higher levels earned bigger discounts. **This system was discontinued on December 8, 2026**, and replaced by unified "official price + platform discount" pricing.
+
+For existing users:
+
+- **Your remaining balance continues to use the discount you previously enjoyed**, and is not affected by this change.
+- **Your top-up amount locks in the discount at the time of top-up**: the platform will not suddenly raise prices, and your balance is always anchored to the discount at the time you topped up.
+- The platform reserves the right to **revoke this discount benefit on your next top-up**, meaning your next top-up may be adjusted to the current unified discount pricing.

@@ -21,7 +21,7 @@ import BalanceResp from "/snippets/balance/get.resp.mdx";
   `https://sys.poixe.com/api/account/balance`
 </div>
 
-查询当前账户的总余额与用户等级。
+查询当前账户的总余额与折扣档位。
 
 该接口常用于：
 
@@ -50,7 +50,7 @@ import BalanceResp from "/snippets/balance/get.resp.mdx";
 </ResponseField>
 
 <ResponseField name="level" type="integer">
-  用户等级。
+  折扣档位（内部标识，用于区分折扣）。
 </ResponseField>
 
 <ResponseField name="timestamp" type="integer">
